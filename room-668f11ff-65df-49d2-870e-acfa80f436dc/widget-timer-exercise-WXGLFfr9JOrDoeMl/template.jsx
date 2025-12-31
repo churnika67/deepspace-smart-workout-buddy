@@ -45,28 +45,48 @@ function TimerExercise() {
       setUiMessage('Workout changed — timer reset');
     }
     prevPlanRef.current = workoutPlan;
-  }, [workoutPlan]);
+  }, [workoutPlan, setTimerRunning, setElapsedSeconds, setUiMessage]);
 
-  // Timer logic
+  // Safely get active exercise
+  const safeIndex = Math.min(Math.max(0, activeExerciseIndex), workoutPlan.length - 1);
+  const activeExercise = workoutPlan.length > 0 ? workoutPlan[safeIndex] : null;
+
+  // Timer engine - reliable interval with cleanup
   useEffect(() => {
-    if (timerRunning) {
-      intervalRef.current = setInterval(() => {
-        setElapsedSeconds(prev => prev + 1);
-      }, 1000);
-    } else {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
+    // Clear any existing interval first
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
+
+    if (timerRunning && activeExercise) {
+      intervalRef.current = setInterval(() => {
+        setElapsedSeconds(prev => {
+          const newValue = prev + 1;
+          
+          // For Interval mode: auto-stop at target duration
+          if (timerMode === 'Interval' && activeExercise.durationSec && newValue >= activeExercise.durationSec) {
+            setTimerRunning(false);
+            setUiMessage('Exercise complete!');
+            return activeExercise.durationSec;
+          }
+          
+          return newValue;
+        });
+      }, 1000);
+    }
+
+    // Cleanup on unmount or when dependencies change
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
+        intervalRef.current = null;
       }
     };
-  }, [timerRunning]);
+  }, [timerRunning, timerMode, activeExercise, setElapsedSeconds, setTimerRunning, setUiMessage]);
 
   const handleStartPause = () => {
-    if (workoutPlan.length === 0) return;
+    if (workoutPlan.length === 0 || !activeExercise) return;
     setTimerRunning(!timerRunning);
   };
 
@@ -83,10 +103,6 @@ function TimerExercise() {
     setTimerRunning(false);
     setUiMessage(`Next: ${workoutPlan[nextIndex].name}`);
   };
-
-  // Safely get active exercise
-  const safeIndex = Math.min(Math.max(0, activeExerciseIndex), workoutPlan.length - 1);
-  const activeExercise = workoutPlan[safeIndex];
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -112,7 +128,7 @@ function TimerExercise() {
           Timer & Active Exercise
         </h2>
         
-        {workoutPlan.length === 0 ? (
+        {workoutPlan.length === 0 || !activeExercise ? (
           <div className="text-center py-12" style={{ color: '#666' }}>
             No plan yet
           </div>
@@ -123,7 +139,11 @@ function TimerExercise() {
               {['Interval', 'Stopwatch'].map(mode => (
                 <button
                   key={mode}
-                  onClick={() => setTimerMode(mode)}
+                  onClick={() => {
+                    setTimerMode(mode);
+                    setTimerRunning(false);
+                    setElapsedSeconds(0);
+                  }}
                   className="px-6 py-3 rounded-lg text-sm font-bold transition-all"
                   style={{
                     backgroundColor: timerMode === mode ? 'rgba(0, 255, 135, 0.2)' : 'transparent',
@@ -195,26 +215,26 @@ function TimerExercise() {
               <div className="flex gap-4 justify-center">
                 <button
                   onClick={handleStartPause}
-                  disabled={workoutPlan.length === 0}
+                  disabled={workoutPlan.length === 0 || !activeExercise}
                   className="px-10 py-4 rounded-xl font-bold text-base transition-all"
                   style={{
-                    background: workoutPlan.length === 0 ? 'rgba(255, 255, 255, 0.05)' : 'linear-gradient(135deg, #00ff87 0%, #60efff 100%)',
-                    color: workoutPlan.length === 0 ? '#444' : '#000',
+                    background: (workoutPlan.length === 0 || !activeExercise) ? 'rgba(255, 255, 255, 0.05)' : 'linear-gradient(135deg, #00ff87 0%, #60efff 100%)',
+                    color: (workoutPlan.length === 0 || !activeExercise) ? '#444' : '#000',
                     fontSize: '15px',
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em',
                     border: 'none',
-                    cursor: workoutPlan.length === 0 ? 'not-allowed' : 'pointer',
-                    boxShadow: workoutPlan.length === 0 ? 'none' : '0 8px 32px rgba(0, 255, 135, 0.4)'
+                    cursor: (workoutPlan.length === 0 || !activeExercise) ? 'not-allowed' : 'pointer',
+                    boxShadow: (workoutPlan.length === 0 || !activeExercise) ? 'none' : '0 8px 32px rgba(0, 255, 135, 0.4)'
                   }}
                   onMouseOver={(e) => {
-                    if (workoutPlan.length > 0) {
+                    if (workoutPlan.length > 0 && activeExercise) {
                       e.target.style.transform = 'translateY(-2px)';
                       e.target.style.boxShadow = '0 12px 40px rgba(0, 255, 135, 0.5)';
                     }
                   }}
                   onMouseOut={(e) => {
-                    if (workoutPlan.length > 0) {
+                    if (workoutPlan.length > 0 && activeExercise) {
                       e.target.style.transform = 'translateY(0)';
                       e.target.style.boxShadow = '0 8px 32px rgba(0, 255, 135, 0.4)';
                     }
