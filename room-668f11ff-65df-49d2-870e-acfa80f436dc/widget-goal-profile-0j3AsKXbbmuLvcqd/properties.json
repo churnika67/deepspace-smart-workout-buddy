@@ -3,8 +3,8 @@
   "widgetId": "goal-profile_1767183004480",
   "templateHandle": "goal-profile",
   "position": {
-    "x": 273.6484375,
-    "y": 202.953125
+    "x": 849.3515625,
+    "y": 206.0625
   },
   "size": {
     "w": 700,
@@ -24,6 +24,6 @@
     "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "aKcQioBV",
-  "lastChangedClock": 614
+  "index": "aWQ5NMGV",
+  "lastChangedClock": 1535
 }

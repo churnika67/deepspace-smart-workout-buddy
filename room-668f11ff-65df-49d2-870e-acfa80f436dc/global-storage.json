@@ -25,13 +25,15 @@
       }
     }
   },
-  "__widget_io_configs": "{\"shape:goal-profile-0j3AsKXbbmuLvcqd\":{\"inputs\":[],\"outputs\":[]},\"shape:timer-exercise-WXGLFfr9JOrDoeMl\":{\"inputs\":[],\"outputs\":[]},\"shape:workout-logger-QjJtEboJ9Rr0RZgz\":{\"inputs\":[],\"outputs\":[]},\"shape:status-banner-201AzazfE5IYuhMZ\":{\"inputs\":[],\"outputs\":[]},\"shape:workout-plan-eljEzaJN3NPzsriF\":{\"inputs\":[],\"outputs\":[]},\"shape:progress-dashboard-sVUqmvUP7f6OpBS1\":{\"inputs\":[],\"outputs\":[]}}",
+  "__widget_io_configs": "{\"shape:goal-profile-0j3AsKXbbmuLvcqd\":{\"inputs\":[],\"outputs\":[]},\"shape:timer-exercise-WXGLFfr9JOrDoeMl\":{\"inputs\":[],\"outputs\":[]},\"shape:workout-logger-QjJtEboJ9Rr0RZgz\":{\"inputs\":[],\"outputs\":[]},\"shape:status-banner-201AzazfE5IYuhMZ\":{\"inputs\":[],\"outputs\":[]},\"shape:workout-plan-eljEzaJN3NPzsriF\":{\"inputs\":[],\"outputs\":[]},\"shape:progress-dashboard-sVUqmvUP7f6OpBS1\":{\"inputs\":[],\"outputs\":[]},\"shape:hero-header-9da0S4YVNZC0sZoQ\":{\"inputs\":[],\"outputs\":[]}}",
   "fitness.timeAvailable": "45",
   "fitness.equipment": "Gym",
   "fitness.level": "Beginner",
   "fitness.workoutPlan": "[{\"name\":\"Arm Circles\",\"block\":\"Warm-up\",\"instruction\":\"Rotate arms forward and backward\",\"durationSec\":60,\"sets\":1,\"reps\":null,\"restSec\":0},{\"name\":\"Jumping Jacks\",\"block\":\"Warm-up\",\"instruction\":\"Jump with arms overhead\",\"durationSec\":60,\"sets\":1,\"reps\":null,\"restSec\":0},{\"name\":\"Bodyweight Squats\",\"block\":\"Main\",\"instruction\":\"Squat down keeping chest up\",\"durationSec\":45,\"sets\":3,\"reps\":15,\"restSec\":30},{\"name\":\"Push-ups\",\"block\":\"Main\",\"instruction\":\"Lower chest to ground, push up\",\"durationSec\":45,\"sets\":3,\"reps\":12,\"restSec\":30},{\"name\":\"Mountain Climbers\",\"block\":\"Main\",\"instruction\":\"Alternate driving knees to chest\",\"durationSec\":60,\"sets\":3,\"reps\":null,\"restSec\":30},{\"name\":\"High Knees\",\"block\":\"Main\",\"instruction\":\"Run in place with high knees\",\"durationSec\":45,\"sets\":3,\"reps\":null,\"restSec\":30},{\"name\":\"Standing Forward Fold\",\"block\":\"Cooldown\",\"instruction\":\"Reach towards toes, breathe deeply\",\"durationSec\":60,\"sets\":1,\"reps\":null,\"restSec\":0},{\"name\":\"Quad Stretch\",\"block\":\"Cooldown\",\"instruction\":\"Pull heel to glutes, hold\",\"durationSec\":60,\"sets\":1,\"reps\":null,\"restSec\":0}]",
-  "fitness.activeExerciseIndex": "2",
+  "fitness.activeExerciseIndex": "0",
   "fitness.timerRunning": "false",
   "fitness.elapsedSeconds": "0",
-  "fitness.uiMessage": "Workout changed — timer reset"
+  "fitness.uiMessage": "Workout changed — timer reset",
+  "fitness.sessionLogs": "[{\"dateISO\":\"2025-12-31T12:58:52.082Z\",\"goal\":\"Fat loss\",\"level\":\"Beginner\",\"timeAvailable\":45,\"equipment\":\"Gym\",\"completionPercent\":100,\"notes\":\"\"}]",
+  "fitness.timerMode": "Interval"
 }

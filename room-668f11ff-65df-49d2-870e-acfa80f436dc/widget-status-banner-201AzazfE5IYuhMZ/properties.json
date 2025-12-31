@@ -4,7 +4,7 @@
   "templateHandle": "status-banner",
   "position": {
     "x": 2140,
-    "y": 200.5625
+    "y": 239.3203125
   },
   "size": {
     "w": 700,
@@ -24,6 +24,6 @@
     "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "aIiQHIFV",
-  "lastChangedClock": 612
+  "index": "aaaz7G5l",
+  "lastChangedClock": 1665
 }

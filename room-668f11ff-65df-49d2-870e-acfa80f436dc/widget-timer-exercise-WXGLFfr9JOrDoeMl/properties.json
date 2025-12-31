@@ -3,12 +3,12 @@
   "widgetId": "timer-exercise_1767183005370",
   "templateHandle": "timer-exercise",
   "position": {
-    "x": 1206.796875,
-    "y": 228.5546875
+    "x": 1557.0078125,
+    "y": 241.2109375
   },
   "size": {
-    "w": 700,
-    "h": 600
+    "w": 624,
+    "h": 522
   },
   "rotation": 0,
   "opacity": 1,
@@ -24,6 +24,6 @@
     "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "aJVtQ3yV",
-  "lastChangedClock": 613
+  "index": "abqJnqqV",
+  "lastChangedClock": 1672
 }
