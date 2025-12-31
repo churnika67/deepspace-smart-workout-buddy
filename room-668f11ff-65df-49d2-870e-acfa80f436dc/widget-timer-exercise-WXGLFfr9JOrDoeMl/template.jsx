@@ -3,18 +3,22 @@ import React, { useState, useEffect, useRef } from 'react';
 function TimerExercise() {
   const [tailwindLoaded, setTailwindLoaded] = useState(false);
   
-  // Shared FitnessContext global storage (read-only for most, write on specific events)
+  // Shared FitnessContext global storage
   const [workoutPlan] = useGlobalStorage('fitness.workoutPlan', []);
   const [activeExerciseIndex, setActiveExerciseIndex] = useGlobalStorage('fitness.activeExerciseIndex', 0);
   const [timerMode, setTimerMode] = useGlobalStorage('fitness.timerMode', 'Interval');
   const [, setGlobalElapsedSeconds] = useGlobalStorage('fitness.elapsedSeconds', 0);
   const [uiMessage, setUiMessage] = useGlobalStorage('fitness.uiMessage', '');
 
-  // LOCAL state for timer ticking (independent of global state updates)
-  const [elapsedSecondsLocal, setElapsedSecondsLocal] = useState(0);
-  const [runningLocal, setRunningLocal] = useState(false);
+  // LOCAL state for timer - stable, won't cause interval recreation
+  const [elapsed, setElapsed] = useState(0);
+  const [running, setRunning] = useState(false);
   
+  // Refs for stable timer engine
   const intervalRef = useRef(null);
+  const startTimeRef = useRef(null);
+  const pausedAccumRef = useRef(0);
+  
   const prevPlanRef = useRef(workoutPlan);
 
   useEffect(() => {
@@ -43,13 +47,15 @@ function TimerExercise() {
   // Detect plan change and reset timer
   useEffect(() => {
     if (prevPlanRef.current !== workoutPlan && workoutPlan.length > 0) {
-      // Clear any running interval
+      // Reset timer on plan change
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
       }
-      setRunningLocal(false);
-      setElapsedSecondsLocal(0);
+      setRunning(false);
+      setElapsed(0);
+      pausedAccumRef.current = 0;
+      startTimeRef.current = null;
       setGlobalElapsedSeconds(0);
       setUiMessage('Workout changed — timer reset');
     }
@@ -60,7 +66,8 @@ function TimerExercise() {
   const safeIndex = Math.min(Math.max(0, activeExerciseIndex), workoutPlan.length - 1);
   const activeExercise = workoutPlan.length > 0 ? workoutPlan[safeIndex] : null;
 
-  // Cleanup interval on exercise change or unmount
+  // Cleanup ONLY on unmount, exercise change, or mode change
+  // DO NOT depend on elapsed!
   useEffect(() => {
     return () => {
       if (intervalRef.current) {
@@ -68,47 +75,44 @@ function TimerExercise() {
         intervalRef.current = null;
       }
     };
-  }, [activeExerciseIndex]);
+  }, [activeExerciseIndex, timerMode]);
 
-  // Local timer engine - ticks independently using local state
+  // Stable timer engine - runs continuously without recreation
+  // This effect ONLY depends on `running` to start/stop the interval
   useEffect(() => {
-    // Clear any existing interval first
-    if (intervalRef.current) {
+    if (running && !intervalRef.current) {
+      // Start the timer
+      startTimeRef.current = Date.now();
+      
+      intervalRef.current = setInterval(() => {
+        const currentElapsed = Math.floor((pausedAccumRef.current + (Date.now() - startTimeRef.current)) / 1000);
+        setElapsed(currentElapsed);
+        
+        // Auto-finish for Interval mode
+        if (timerMode === 'Interval' && activeExercise) {
+          const target = activeExercise.durationSec || 60;
+          if (currentElapsed >= target) {
+            // Stop at target
+            setElapsed(target);
+            setRunning(false);
+            pausedAccumRef.current += (Date.now() - startTimeRef.current);
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+            setGlobalElapsedSeconds(target);
+            setUiMessage('Exercise complete!');
+          }
+        }
+      }, 250); // Update every 250ms for smooth display
+    } else if (!running && intervalRef.current) {
+      // Stop the timer (Pause)
+      pausedAccumRef.current += (Date.now() - startTimeRef.current);
       clearInterval(intervalRef.current);
       intervalRef.current = null;
+      setGlobalElapsedSeconds(elapsed);
     }
-
-    if (runningLocal && activeExercise) {
-      intervalRef.current = setInterval(() => {
-        setElapsedSecondsLocal(prev => {
-          const newValue = prev + 1;
-          
-          // For Interval mode: auto-stop at target duration
-          if (timerMode === 'Interval') {
-            const targetSeconds = activeExercise.durationSec || 60;
-            if (newValue >= targetSeconds) {
-              // Stop the timer
-              setRunningLocal(false);
-              setGlobalElapsedSeconds(targetSeconds);
-              setUiMessage('Exercise complete!');
-              // Clear interval will happen in next effect cycle
-              return targetSeconds;
-            }
-          }
-          
-          return newValue;
-        });
-      }, 1000);
-    }
-
-    // Cleanup
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    };
-  }, [runningLocal, timerMode, activeExercise, setGlobalElapsedSeconds, setUiMessage]);
+    
+    // No cleanup here - cleanup only happens in the dedicated effect above
+  }, [running, timerMode, activeExercise, elapsed, setGlobalElapsedSeconds, setUiMessage]);
 
   const handleStartPause = () => {
     if (!workoutPlan || workoutPlan.length === 0 || !activeExercise) {
@@ -116,28 +120,44 @@ function TimerExercise() {
       return;
     }
 
-    if (runningLocal) {
-      // Pause
-      setRunningLocal(false);
-      setGlobalElapsedSeconds(elapsedSecondsLocal);
+    if (running) {
+      // Pause - will be handled by useEffect
+      setRunning(false);
     } else {
-      // Start
-      setRunningLocal(true);
+      // Start - prevent duplicate intervals
+      if (!intervalRef.current) {
+        setRunning(true);
+      }
     }
   };
 
   const handleReset = () => {
-    setRunningLocal(false);
-    setElapsedSecondsLocal(0);
+    // Stop timer
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    
+    // Reset all state
+    setRunning(false);
+    setElapsed(0);
+    pausedAccumRef.current = 0;
+    startTimeRef.current = null;
     setGlobalElapsedSeconds(0);
   };
 
   const handleNext = () => {
     if (workoutPlan.length === 0) return;
     
-    // Stop timer and reset
-    setRunningLocal(false);
-    setElapsedSecondsLocal(0);
+    // Reset timer first
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    setRunning(false);
+    setElapsed(0);
+    pausedAccumRef.current = 0;
+    startTimeRef.current = null;
     setGlobalElapsedSeconds(0);
     
     // Cycle to next exercise (wrap around)
@@ -182,9 +202,16 @@ function TimerExercise() {
                 <button
                   key={mode}
                   onClick={() => {
+                    // Stop timer and reset when changing modes
+                    if (intervalRef.current) {
+                      clearInterval(intervalRef.current);
+                      intervalRef.current = null;
+                    }
                     setTimerMode(mode);
-                    setRunningLocal(false);
-                    setElapsedSecondsLocal(0);
+                    setRunning(false);
+                    setElapsed(0);
+                    pausedAccumRef.current = 0;
+                    startTimeRef.current = null;
                     setGlobalElapsedSeconds(0);
                   }}
                   className="px-6 py-3 rounded-lg text-sm font-bold transition-all"
@@ -223,16 +250,16 @@ function TimerExercise() {
                     textShadow: '0 0 40px rgba(0, 255, 135, 0.5)'
                   }}
                 >
-                  {formatTime(elapsedSecondsLocal)}
+                  {formatTime(elapsed)}
                 </div>
                 {timerMode === 'Interval' && activeExercise.durationSec && (
                   <div className="text-sm font-bold mb-2" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     Target: {activeExercise.durationSec}s
                   </div>
                 )}
-                {/* Debug line - shows local state is working */}
-                <div className="text-xs mt-2" style={{ color: '#444', fontFamily: 'monospace' }}>
-                  {runningLocal ? '● Running' : '○ Stopped'} • Local: {elapsedSecondsLocal}s
+                {/* Debug line - shows timer is stable */}
+                <div className="text-xs mt-2" style={{ color: '#444', fontFamily: 'monospace', fontSize: '10px' }}>
+                  running: {running ? 'true' : 'false'}, elapsed: {elapsed}s, interval: {intervalRef.current ? 'on' : 'off'}
                 </div>
               </div>
 
@@ -287,7 +314,7 @@ function TimerExercise() {
                     }
                   }}
                 >
-                  {runningLocal ? 'Pause' : 'Start'}
+                  {running ? 'Pause' : 'Start'}
                 </button>
                 
                 <button

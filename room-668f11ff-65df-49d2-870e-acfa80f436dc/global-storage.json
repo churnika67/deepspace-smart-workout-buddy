@@ -35,6 +35,6 @@
   "fitness.elapsedSeconds": "0",
   "fitness.uiMessage": "Workout changed — timer reset",
   "fitness.sessionLogs": "[{\"dateISO\":\"2025-12-31T12:58:52.082Z\",\"goal\":\"Fat loss\",\"level\":\"Beginner\",\"timeAvailable\":45,\"equipment\":\"Gym\",\"completionPercent\":100,\"notes\":\"\"},{\"dateISO\":\"2025-12-31T13:25:29.647Z\",\"goal\":\"Endurance\",\"level\":\"Intermediate\",\"timeAvailable\":30,\"equipment\":\"None\",\"completionPercent\":100,\"notes\":\"\"},{\"dateISO\":\"2025-12-31T13:25:38.780Z\",\"goal\":\"Endurance\",\"level\":\"Intermediate\",\"timeAvailable\":30,\"equipment\":\"None\",\"completionPercent\":60,\"notes\":\"bad\\n\"}]",
-  "fitness.timerMode": "Interval",
+  "fitness.timerMode": "Stopwatch",
   "fitness.goal": "Endurance"
 }
