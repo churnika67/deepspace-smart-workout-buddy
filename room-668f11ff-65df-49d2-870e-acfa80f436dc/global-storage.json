@@ -27,14 +27,14 @@
   },
   "__widget_io_configs": "{\"shape:goal-profile-0j3AsKXbbmuLvcqd\":{\"inputs\":[],\"outputs\":[]},\"shape:timer-exercise-WXGLFfr9JOrDoeMl\":{\"inputs\":[],\"outputs\":[]},\"shape:workout-logger-QjJtEboJ9Rr0RZgz\":{\"inputs\":[],\"outputs\":[]},\"shape:status-banner-201AzazfE5IYuhMZ\":{\"inputs\":[],\"outputs\":[]},\"shape:workout-plan-eljEzaJN3NPzsriF\":{\"inputs\":[],\"outputs\":[]},\"shape:progress-dashboard-sVUqmvUP7f6OpBS1\":{\"inputs\":[],\"outputs\":[]},\"shape:hero-header-9da0S4YVNZC0sZoQ\":{\"inputs\":[],\"outputs\":[]}}",
   "fitness.timeAvailable": "30",
-  "fitness.equipment": "Dumbbells",
-  "fitness.level": "Beginner",
-  "fitness.workoutPlan": "[{\"name\":\"Light Cardio\",\"block\":\"Warm-up\",\"instruction\":\"Walk or march in place\",\"durationSec\":120,\"sets\":1,\"reps\":null,\"restSec\":0},{\"name\":\"Dumbbell Goblet Squats\",\"block\":\"Main\",\"instruction\":\"Hold dumbbell at chest, squat\",\"durationSec\":90,\"sets\":4,\"reps\":12,\"restSec\":60},{\"name\":\"Dumbbell Chest Press\",\"block\":\"Main\",\"instruction\":\"Press dumbbells up from chest\",\"durationSec\":90,\"sets\":4,\"reps\":10,\"restSec\":60},{\"name\":\"Dumbbell Rows\",\"block\":\"Main\",\"instruction\":\"Pull dumbbell to hip, squeeze\",\"durationSec\":90,\"sets\":4,\"reps\":12,\"restSec\":60},{\"name\":\"Dumbbell Shoulder Press\",\"block\":\"Main\",\"instruction\":\"Press dumbbells overhead\",\"durationSec\":90,\"sets\":4,\"reps\":10,\"restSec\":60},{\"name\":\"Dumbbell Bicep Curls\",\"block\":\"Main\",\"instruction\":\"Curl dumbbells to shoulders\",\"durationSec\":60,\"sets\":3,\"reps\":12,\"restSec\":45},{\"name\":\"Static Stretching\",\"block\":\"Cooldown\",\"instruction\":\"Hold major muscle groups\",\"durationSec\":120,\"sets\":1,\"reps\":null,\"restSec\":0}]",
-  "fitness.activeExerciseIndex": "2",
+  "fitness.equipment": "None",
+  "fitness.level": "Intermediate",
+  "fitness.workoutPlan": "[{\"name\":\"Light Jog\",\"block\":\"Warm-up\",\"instruction\":\"Easy jog 5 min\",\"durationSec\":300,\"sets\":1,\"reps\":null,\"restSec\":0},{\"name\":\"Sprint Intervals\",\"block\":\"Main\",\"instruction\":\"Sprint 30s, rest 30s\",\"durationSec\":30,\"sets\":10,\"reps\":null,\"restSec\":30},{\"name\":\"Box Jumps\",\"block\":\"Main\",\"instruction\":\"Jump onto elevated surface\",\"durationSec\":60,\"sets\":4,\"reps\":12,\"restSec\":45},{\"name\":\"Burpees\",\"block\":\"Main\",\"instruction\":\"Full burpee with jump\",\"durationSec\":60,\"sets\":4,\"reps\":15,\"restSec\":45},{\"name\":\"Cool Down Jog\",\"block\":\"Cooldown\",\"instruction\":\"Very slow jog or walk\",\"durationSec\":300,\"sets\":1,\"reps\":null,\"restSec\":0}]",
+  "fitness.activeExerciseIndex": "3",
   "fitness.timerRunning": "false",
   "fitness.elapsedSeconds": "0",
   "fitness.uiMessage": "Workout changed — timer reset",
-  "fitness.sessionLogs": "[{\"dateISO\":\"2025-12-31T12:58:52.082Z\",\"goal\":\"Fat loss\",\"level\":\"Beginner\",\"timeAvailable\":45,\"equipment\":\"Gym\",\"completionPercent\":100,\"notes\":\"\"}]",
+  "fitness.sessionLogs": "[{\"dateISO\":\"2025-12-31T12:58:52.082Z\",\"goal\":\"Fat loss\",\"level\":\"Beginner\",\"timeAvailable\":45,\"equipment\":\"Gym\",\"completionPercent\":100,\"notes\":\"\"},{\"dateISO\":\"2025-12-31T13:25:29.647Z\",\"goal\":\"Endurance\",\"level\":\"Intermediate\",\"timeAvailable\":30,\"equipment\":\"None\",\"completionPercent\":100,\"notes\":\"\"},{\"dateISO\":\"2025-12-31T13:25:38.780Z\",\"goal\":\"Endurance\",\"level\":\"Intermediate\",\"timeAvailable\":30,\"equipment\":\"None\",\"completionPercent\":60,\"notes\":\"bad\\n\"}]",
   "fitness.timerMode": "Interval",
-  "fitness.goal": "Muscle gain"
+  "fitness.goal": "Endurance"
 }
