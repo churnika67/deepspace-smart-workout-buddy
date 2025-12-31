@@ -1,0 +1,25 @@
+{
+  "shapeId": "shape:workout-logger-QjJtEboJ9Rr0RZgz",
+  "widgetId": "workout-logger_1767183005827",
+  "templateHandle": "workout-logger",
+  "position": {
+    "x": 1087.5,
+    "y": 1187.5
+  },
+  "size": {
+    "w": 700,
+    "h": 600
+  },
+  "rotation": 0,
+  "opacity": 1,
+  "isLocked": false,
+  "color": "black",
+  "zoomScale": 1,
+  "savedJsxContentHash": "initial",
+  "meta": {
+    "initializationState": "ready"
+  },
+  "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
+  "index": "a3",
+  "lastChangedClock": 1676
+}

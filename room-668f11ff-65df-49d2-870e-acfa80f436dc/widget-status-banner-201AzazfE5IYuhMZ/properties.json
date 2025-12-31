@@ -1,0 +1,25 @@
+{
+  "shapeId": "shape:status-banner-201AzazfE5IYuhMZ",
+  "widgetId": "status-banner_1767183123668",
+  "templateHandle": "status-banner",
+  "position": {
+    "x": 2634.375,
+    "y": 965.625
+  },
+  "size": {
+    "w": 700,
+    "h": 600
+  },
+  "rotation": 0,
+  "opacity": 1,
+  "isLocked": false,
+  "color": "black",
+  "zoomScale": 1,
+  "savedJsxContentHash": "initial",
+  "meta": {
+    "initializationState": "ready"
+  },
+  "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
+  "index": "a5",
+  "lastChangedClock": 1676
+}

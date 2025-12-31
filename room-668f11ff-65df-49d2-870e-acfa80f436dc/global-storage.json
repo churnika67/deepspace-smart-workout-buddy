@@ -1,0 +1,28 @@
+{
+  "user_scoped_storage": {
+    "user_37QFw4JokCvMciKX7zK3xus3AoC": {
+      "tiling-view-active": false,
+      "tiling-view-config": {
+        "layout": {
+          "type": "window",
+          "tileId": "tile-1766827637679-1",
+          "widgetId": null,
+          "screenId": 1
+        },
+        "focusedTileId": "tile-1766827637679-1",
+        "screens": {
+          "1": {
+            "type": "window",
+            "tileId": "tile-1766827637679-1",
+            "widgetId": null,
+            "screenId": 1
+          },
+          "2": null,
+          "3": null
+        },
+        "activeScreen": 1,
+        "spacing": 14
+      }
+    }
+  }
+}

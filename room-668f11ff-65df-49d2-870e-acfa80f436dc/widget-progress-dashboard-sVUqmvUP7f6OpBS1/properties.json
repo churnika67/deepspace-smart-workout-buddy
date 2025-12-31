@@ -1,0 +1,25 @@
+{
+  "shapeId": "shape:progress-dashboard-sVUqmvUP7f6OpBS1",
+  "widgetId": "progress-dashboard_1767183006182",
+  "templateHandle": "progress-dashboard",
+  "position": {
+    "x": 2481.25,
+    "y": 1706.25
+  },
+  "size": {
+    "w": 700,
+    "h": 600
+  },
+  "rotation": 0,
+  "opacity": 1,
+  "isLocked": false,
+  "color": "black",
+  "zoomScale": 1,
+  "savedJsxContentHash": "initial",
+  "meta": {
+    "initializationState": "ready"
+  },
+  "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
+  "index": "a4",
+  "lastChangedClock": 1676
+}
