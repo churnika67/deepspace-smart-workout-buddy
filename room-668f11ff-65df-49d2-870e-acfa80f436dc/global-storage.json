@@ -30,7 +30,7 @@
   "fitness.equipment": "None",
   "fitness.level": "Intermediate",
   "fitness.workoutPlan": "[{\"name\":\"Light Jog\",\"block\":\"Warm-up\",\"instruction\":\"Easy jog 5 min\",\"durationSec\":300,\"sets\":1,\"reps\":null,\"restSec\":0},{\"name\":\"Sprint Intervals\",\"block\":\"Main\",\"instruction\":\"Sprint 30s, rest 30s\",\"durationSec\":30,\"sets\":10,\"reps\":null,\"restSec\":30},{\"name\":\"Box Jumps\",\"block\":\"Main\",\"instruction\":\"Jump onto elevated surface\",\"durationSec\":60,\"sets\":4,\"reps\":12,\"restSec\":45},{\"name\":\"Burpees\",\"block\":\"Main\",\"instruction\":\"Full burpee with jump\",\"durationSec\":60,\"sets\":4,\"reps\":15,\"restSec\":45},{\"name\":\"Cool Down Jog\",\"block\":\"Cooldown\",\"instruction\":\"Very slow jog or walk\",\"durationSec\":300,\"sets\":1,\"reps\":null,\"restSec\":0}]",
-  "fitness.activeExerciseIndex": "1",
+  "fitness.activeExerciseIndex": "0",
   "fitness.timerRunning": "false",
   "fitness.elapsedSeconds": "0",
   "fitness.uiMessage": "Workout changed — timer reset",
