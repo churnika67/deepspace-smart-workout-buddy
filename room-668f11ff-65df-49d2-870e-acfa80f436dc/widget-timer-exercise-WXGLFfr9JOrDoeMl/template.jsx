@@ -13,6 +13,7 @@ function TimerExercise() {
   // LOCAL state - display only, NOT used for timing
   const [elapsedSec, setElapsedSec] = useState(0);
   const [runningUi, setRunningUi] = useState(false);
+  const [devMode, setDevMode] = useState(false);
   
   // Refs for RAF timer - isolated from React render cycle
   const rafIdRef = useRef(null);
@@ -166,9 +167,25 @@ function TimerExercise() {
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
         }}
       >
-        <h2 className="text-2xl font-black mb-8" style={{ color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-          Timer & Active Exercise
-        </h2>
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-black" style={{ color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            Timer & Active Exercise
+          </h2>
+          {/* Developer Mode Toggle */}
+          <button
+            onClick={() => setDevMode(!devMode)}
+            className="text-xs px-3 py-1 rounded"
+            style={{
+              backgroundColor: devMode ? 'rgba(0, 255, 135, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+              color: devMode ? '#00ff87' : '#666',
+              border: devMode ? '1px solid rgba(0, 255, 135, 0.3)' : '1px solid rgba(255, 255, 255, 0.08)',
+              cursor: 'pointer',
+              fontFamily: 'monospace'
+            }}
+          >
+            Dev
+          </button>
+        </div>
         
         {!activeExercise ? (
           <div className="text-center py-12" style={{ color: '#666' }}>
@@ -224,14 +241,16 @@ function TimerExercise() {
                   {formatTime(elapsedSec)}
                 </div>
                 {timerMode === 'Interval' && activeExercise.durationSec && (
-                  <div className="text-sm font-bold mb-2" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  <div className="text-sm font-bold" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     Target: {activeExercise.durationSec}s
                   </div>
                 )}
-                {/* Debug line */}
-                <div className="text-xs mt-2" style={{ color: '#444', fontFamily: 'monospace', fontSize: '10px' }}>
-                  runningUi: {runningUi ? 'true' : 'false'} | raf: {rafIdRef.current ? 'on' : 'off'} | elapsed: {elapsedSec}s
-                </div>
+                {/* Developer Mode Debug Info */}
+                {devMode && (
+                  <div className="text-xs mt-2" style={{ color: '#444', fontFamily: 'monospace', fontSize: '10px' }}>
+                    runningUi: {runningUi ? 'true' : 'false'} | raf: {rafIdRef.current ? 'on' : 'off'} | elapsed: {elapsedSec}s
+                  </div>
+                )}
               </div>
 
               {/* Exercise Details */}
