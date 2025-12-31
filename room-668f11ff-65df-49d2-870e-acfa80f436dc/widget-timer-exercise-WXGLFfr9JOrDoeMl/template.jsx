@@ -10,14 +10,16 @@ function TimerExercise() {
   const [, setGlobalElapsedSeconds] = useGlobalStorage('fitness.elapsedSeconds', 0);
   const [uiMessage, setUiMessage] = useGlobalStorage('fitness.uiMessage', '');
 
-  // LOCAL state for timer - stable, won't cause interval recreation
-  const [elapsed, setElapsed] = useState(0);
-  const [running, setRunning] = useState(false);
+  // LOCAL React state - ONLY for display
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [runningUi, setRunningUi] = useState(false);
   
-  // Refs for stable timer engine
-  const intervalRef = useRef(null);
-  const startTimeRef = useRef(null);
-  const pausedAccumRef = useRef(0);
+  // Refs for RAF-based timer engine - prevent effect re-runs
+  const rafIdRef = useRef(null);
+  const runningRef = useRef(false);
+  const startPerfRef = useRef(0);
+  const accumMsRef = useRef(0);
+  const lastShownSecRef = useRef(-1);
   
   const prevPlanRef = useRef(workoutPlan);
 
@@ -48,71 +50,78 @@ function TimerExercise() {
   useEffect(() => {
     if (prevPlanRef.current !== workoutPlan && workoutPlan.length > 0) {
       // Reset timer on plan change
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-      setRunning(false);
-      setElapsed(0);
-      pausedAccumRef.current = 0;
-      startTimeRef.current = null;
-      setGlobalElapsedSeconds(0);
+      handleResetInternal();
       setUiMessage('Workout changed — timer reset');
     }
     prevPlanRef.current = workoutPlan;
-  }, [workoutPlan, setGlobalElapsedSeconds, setUiMessage]);
+  }, [workoutPlan, setUiMessage]);
+
+  // CRITICAL: Single unmount cleanup ONLY - no other cleanup effects
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+    };
+  }, []);
 
   // Safely get active exercise
   const safeIndex = Math.min(Math.max(0, activeExerciseIndex), workoutPlan.length - 1);
   const activeExercise = workoutPlan.length > 0 ? workoutPlan[safeIndex] : null;
 
-  // Cleanup ONLY on unmount, exercise change, or mode change
-  // DO NOT depend on elapsed!
-  useEffect(() => {
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    };
-  }, [activeExerciseIndex, timerMode]);
-
-  // Stable timer engine - runs continuously without recreation
-  // This effect ONLY depends on `running` to start/stop the interval
-  useEffect(() => {
-    if (running && !intervalRef.current) {
-      // Start the timer
-      startTimeRef.current = Date.now();
-      
-      intervalRef.current = setInterval(() => {
-        const currentElapsed = Math.floor((pausedAccumRef.current + (Date.now() - startTimeRef.current)) / 1000);
-        setElapsed(currentElapsed);
-        
-        // Auto-finish for Interval mode
-        if (timerMode === 'Interval' && activeExercise) {
-          const target = activeExercise.durationSec || 60;
-          if (currentElapsed >= target) {
-            // Stop at target
-            setElapsed(target);
-            setRunning(false);
-            pausedAccumRef.current += (Date.now() - startTimeRef.current);
-            clearInterval(intervalRef.current);
-            intervalRef.current = null;
-            setGlobalElapsedSeconds(target);
-            setUiMessage('Exercise complete!');
-          }
-        }
-      }, 250); // Update every 250ms for smooth display
-    } else if (!running && intervalRef.current) {
-      // Stop the timer (Pause)
-      pausedAccumRef.current += (Date.now() - startTimeRef.current);
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-      setGlobalElapsedSeconds(elapsed);
+  // Internal reset helper (doesn't touch global state message)
+  const handleResetInternal = () => {
+    // Cancel RAF
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
     }
     
-    // No cleanup here - cleanup only happens in the dedicated effect above
-  }, [running, timerMode, activeExercise, elapsed, setGlobalElapsedSeconds, setUiMessage]);
+    // Reset all refs and state
+    runningRef.current = false;
+    setRunningUi(false);
+    accumMsRef.current = 0;
+    startPerfRef.current = 0;
+    lastShownSecRef.current = -1;
+    setElapsedSec(0);
+    setGlobalElapsedSeconds(0);
+  };
+
+  // RAF loop function - completely self-contained
+  const rafLoop = () => {
+    if (!runningRef.current) return;
+    
+    const now = performance.now();
+    const elapsedMs = accumMsRef.current + (now - startPerfRef.current);
+    const sec = Math.floor(elapsedMs / 1000);
+    
+    // Only update React state when second value changes
+    if (sec !== lastShownSecRef.current) {
+      setElapsedSec(sec);
+      lastShownSecRef.current = sec;
+    }
+    
+    // Auto-finish for Interval mode
+    if (timerMode === 'Interval' && activeExercise) {
+      const targetSec = activeExercise.durationSec || 60;
+      if (sec >= targetSec) {
+        // Stop at target
+        setElapsedSec(targetSec);
+        lastShownSecRef.current = targetSec;
+        accumMsRef.current = targetSec * 1000;
+        runningRef.current = false;
+        setRunningUi(false);
+        rafIdRef.current = null;
+        setGlobalElapsedSeconds(targetSec);
+        setUiMessage('Exercise complete!');
+        return; // Exit loop
+      }
+    }
+    
+    // Continue loop
+    rafIdRef.current = requestAnimationFrame(rafLoop);
+  };
 
   const handleStartPause = () => {
     if (!workoutPlan || workoutPlan.length === 0 || !activeExercise) {
@@ -120,45 +129,44 @@ function TimerExercise() {
       return;
     }
 
-    if (running) {
-      // Pause - will be handled by useEffect
-      setRunning(false);
-    } else {
-      // Start - prevent duplicate intervals
-      if (!intervalRef.current) {
-        setRunning(true);
+    if (runningRef.current) {
+      // PAUSE
+      const now = performance.now();
+      const elapsedMs = accumMsRef.current + (now - startPerfRef.current);
+      accumMsRef.current = elapsedMs;
+      
+      runningRef.current = false;
+      setRunningUi(false);
+      
+      // Cancel RAF
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
       }
+      
+      setGlobalElapsedSeconds(Math.floor(elapsedMs / 1000));
+    } else {
+      // START
+      if (runningRef.current) return; // Already running, do nothing
+      
+      runningRef.current = true;
+      setRunningUi(true);
+      startPerfRef.current = performance.now();
+      
+      // Start RAF loop
+      rafIdRef.current = requestAnimationFrame(rafLoop);
     }
   };
 
   const handleReset = () => {
-    // Stop timer
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-    
-    // Reset all state
-    setRunning(false);
-    setElapsed(0);
-    pausedAccumRef.current = 0;
-    startTimeRef.current = null;
-    setGlobalElapsedSeconds(0);
+    handleResetInternal();
   };
 
   const handleNext = () => {
     if (workoutPlan.length === 0) return;
     
     // Reset timer first
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-    setRunning(false);
-    setElapsed(0);
-    pausedAccumRef.current = 0;
-    startTimeRef.current = null;
-    setGlobalElapsedSeconds(0);
+    handleResetInternal();
     
     // Cycle to next exercise (wrap around)
     const nextIndex = (activeExerciseIndex + 1) % workoutPlan.length;
@@ -202,17 +210,8 @@ function TimerExercise() {
                 <button
                   key={mode}
                   onClick={() => {
-                    // Stop timer and reset when changing modes
-                    if (intervalRef.current) {
-                      clearInterval(intervalRef.current);
-                      intervalRef.current = null;
-                    }
                     setTimerMode(mode);
-                    setRunning(false);
-                    setElapsed(0);
-                    pausedAccumRef.current = 0;
-                    startTimeRef.current = null;
-                    setGlobalElapsedSeconds(0);
+                    handleResetInternal();
                   }}
                   className="px-6 py-3 rounded-lg text-sm font-bold transition-all"
                   style={{
@@ -250,16 +249,16 @@ function TimerExercise() {
                     textShadow: '0 0 40px rgba(0, 255, 135, 0.5)'
                   }}
                 >
-                  {formatTime(elapsed)}
+                  {formatTime(elapsedSec)}
                 </div>
                 {timerMode === 'Interval' && activeExercise.durationSec && (
                   <div className="text-sm font-bold mb-2" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     Target: {activeExercise.durationSec}s
                   </div>
                 )}
-                {/* Debug line - shows timer is stable */}
+                {/* Debug line - MANDATORY to verify fix */}
                 <div className="text-xs mt-2" style={{ color: '#444', fontFamily: 'monospace', fontSize: '10px' }}>
-                  running: {running ? 'true' : 'false'}, elapsed: {elapsed}s, interval: {intervalRef.current ? 'on' : 'off'}
+                  runningUi: {runningUi ? 'true' : 'false'} | raf: {rafIdRef.current ? 'on' : 'off'} | elapsed: {elapsedSec}s
                 </div>
               </div>
 
@@ -314,7 +313,7 @@ function TimerExercise() {
                     }
                   }}
                 >
-                  {running ? 'Pause' : 'Start'}
+                  {runningUi ? 'Pause' : 'Start'}
                 </button>
                 
                 <button

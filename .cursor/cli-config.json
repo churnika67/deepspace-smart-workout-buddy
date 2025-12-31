@@ -430,20 +430,11 @@
   "editor": {
     "vimMode": false
   },
-  "model": {
-    "modelId": "claude-4.5-sonnet-thinking",
-    "displayModelId": "sonnet-4.5-thinking",
-    "displayName": "Claude 4.5 Sonnet (Thinking)",
-    "displayNameShort": "Sonnet 4.5 (Thinking)",
-    "aliases": [
-      "sonnet-4.5-thinking"
-    ]
-  },
   "hasChangedDefaultModel": true,
   "privacyCache": {
     "ghostMode": true,
     "privacyMode": 2,
-    "updatedAt": 1767188076603
+    "updatedAt": 1767188609720
   },
   "network": {
     "useHttp1ForAgent": false
@@ -452,5 +443,14 @@
   "sandbox": {
     "mode": "disabled",
     "networkAccess": "allowlist"
+  },
+  "model": {
+    "modelId": "claude-4.5-sonnet-thinking",
+    "displayModelId": "sonnet-4.5-thinking",
+    "displayName": "Claude 4.5 Sonnet (Thinking)",
+    "displayNameShort": "Sonnet 4.5 (Thinking)",
+    "aliases": [
+      "sonnet-4.5-thinking"
+    ]
   }
 }
