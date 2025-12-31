@@ -3,8 +3,8 @@
   "widgetId": "status-banner_1767183123668",
   "templateHandle": "status-banner",
   "position": {
-    "x": 2634.375,
-    "y": 965.625
+    "x": 2140,
+    "y": 200.5625
   },
   "size": {
     "w": 700,
@@ -17,9 +17,13 @@
   "zoomScale": 1,
   "savedJsxContentHash": "initial",
   "meta": {
-    "initializationState": "ready"
+    "initializationState": "ready",
+    "justCreated": false,
+    "createdAt": 1767183247816,
+    "dockOrder": 0,
+    "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "a5",
-  "lastChangedClock": 1676
+  "index": "aIiQHIFV",
+  "lastChangedClock": 612
 }

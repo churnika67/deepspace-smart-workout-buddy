@@ -29,7 +29,7 @@ function TimerExercise() {
   }, []);
 
   useEffect(() => {
-    document.body.style.background = '#ffffff';
+    document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%)';
     document.documentElement.style.minHeight = '100%';
     return () => {
       document.body.style.background = '';
@@ -95,143 +95,191 @@ function TimerExercise() {
   };
 
   if (!tailwindLoaded) {
-    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif' }}>Loading...</div>;
+    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif', color: '#fff' }}>Loading...</div>;
   }
 
   return (
     <div className="p-8" style={{ fontFamily: 'Inter, Helvetica, sans-serif', minHeight: '100vh' }}>
-      <h2 className="text-2xl font-light mb-8" style={{ color: '#000', letterSpacing: '-0.02em' }}>Timer & Active Exercise</h2>
-      
-      {workoutPlan.length === 0 ? (
-        <div className="text-center py-12" style={{ color: '#999' }}>
-          No plan yet
-        </div>
-      ) : (
-        <div className="space-y-6">
-          {/* Mode Toggle */}
-          <div className="flex gap-2 p-1 rounded-lg" style={{ backgroundColor: '#f9fafb', width: 'fit-content' }}>
-            {['Interval', 'Stopwatch'].map(mode => (
-              <button
-                key={mode}
-                onClick={() => setTimerMode(mode)}
-                className="px-4 py-2 rounded-md text-sm font-medium transition-all"
-                style={{
-                  backgroundColor: timerMode === mode ? '#fff' : 'transparent',
-                  color: timerMode === mode ? '#000' : '#666',
-                  boxShadow: timerMode === mode ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-                  border: 'none',
-                  cursor: 'pointer'
-                }}
-              >
-                {mode}
-              </button>
-            ))}
+      <div 
+        className="p-8 rounded-2xl backdrop-blur-sm"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
+        }}
+      >
+        <h2 className="text-2xl font-black mb-8" style={{ color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          Timer & Active Exercise
+        </h2>
+        
+        {workoutPlan.length === 0 ? (
+          <div className="text-center py-12" style={{ color: '#666' }}>
+            No plan yet
           </div>
-
-          {/* Active Exercise Card */}
-          <div className="p-8 rounded-xl" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0' }}>
-            <div className="text-center mb-8">
-              <div className="text-4xl font-light mb-2" style={{ color: '#000' }}>
-                {activeExercise.name}
-              </div>
-              <div className="text-sm" style={{ color: '#666' }}>
-                {activeExercise.instruction}
-              </div>
+        ) : (
+          <div className="space-y-6">
+            {/* Mode Toggle */}
+            <div className="flex gap-2 p-1 rounded-xl" style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', width: 'fit-content' }}>
+              {['Interval', 'Stopwatch'].map(mode => (
+                <button
+                  key={mode}
+                  onClick={() => setTimerMode(mode)}
+                  className="px-6 py-3 rounded-lg text-sm font-bold transition-all"
+                  style={{
+                    backgroundColor: timerMode === mode ? 'rgba(0, 255, 135, 0.2)' : 'transparent',
+                    color: timerMode === mode ? '#00ff87' : '#666',
+                    border: timerMode === mode ? '1px solid rgba(0, 255, 135, 0.3)' : 'none',
+                    cursor: 'pointer',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em'
+                  }}
+                >
+                  {mode}
+                </button>
+              ))}
             </div>
 
-            {/* Timer Display */}
-            <div className="text-center mb-8">
-              <div className="text-6xl font-light" style={{ color: '#3b82f6', fontVariantNumeric: 'tabular-nums' }}>
-                {formatTime(elapsedSeconds)}
+            {/* Active Exercise Card */}
+            <div className="p-10 rounded-2xl" style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+              <div className="text-center mb-10">
+                <div className="text-4xl font-black mb-3" style={{ color: '#fff', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+                  {activeExercise.name}
+                </div>
+                <div className="text-base font-medium" style={{ color: '#999' }}>
+                  {activeExercise.instruction}
+                </div>
               </div>
-              {timerMode === 'Interval' && activeExercise.durationSec && (
-                <div className="text-sm mt-2" style={{ color: '#999' }}>
-                  Target: {activeExercise.durationSec}s
-                </div>
-              )}
-            </div>
 
-            {/* Exercise Details */}
-            <div className="flex justify-center gap-6 text-sm mb-8" style={{ color: '#666' }}>
-              {activeExercise.sets > 1 && (
-                <div>
-                  <span style={{ color: '#999' }}>Sets:</span> {activeExercise.sets}
+              {/* Timer Display */}
+              <div className="text-center mb-10">
+                <div 
+                  className="text-8xl font-black mb-3" 
+                  style={{ 
+                    color: '#00ff87',
+                    fontVariantNumeric: 'tabular-nums',
+                    textShadow: '0 0 40px rgba(0, 255, 135, 0.5)'
+                  }}
+                >
+                  {formatTime(elapsedSeconds)}
                 </div>
-              )}
-              {activeExercise.reps && (
-                <div>
-                  <span style={{ color: '#999' }}>Reps:</span> {activeExercise.reps}
-                </div>
-              )}
-              {activeExercise.restSec > 0 && (
-                <div>
-                  <span style={{ color: '#999' }}>Rest:</span> {activeExercise.restSec}s
-                </div>
-              )}
-            </div>
+                {timerMode === 'Interval' && activeExercise.durationSec && (
+                  <div className="text-sm font-bold" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                    Target: {activeExercise.durationSec}s
+                  </div>
+                )}
+              </div>
 
-            {/* Controls */}
-            <div className="flex gap-3 justify-center">
-              <button
-                onClick={handleStartPause}
-                disabled={workoutPlan.length === 0}
-                className="px-8 py-3 rounded-lg font-medium transition-all"
-                style={{
-                  backgroundColor: workoutPlan.length === 0 ? '#f0f0f0' : '#3b82f6',
-                  color: workoutPlan.length === 0 ? '#ccc' : '#fff',
-                  fontSize: '15px',
-                  border: 'none',
-                  cursor: workoutPlan.length === 0 ? 'not-allowed' : 'pointer',
-                  boxShadow: workoutPlan.length === 0 ? 'none' : '0 4px 24px rgba(59, 130, 246, 0.15)'
-                }}
-                onMouseOver={(e) => {
-                  if (workoutPlan.length > 0) e.target.style.backgroundColor = '#2563eb';
-                }}
-                onMouseOut={(e) => {
-                  if (workoutPlan.length > 0) e.target.style.backgroundColor = '#3b82f6';
-                }}
-              >
-                {timerRunning ? 'Pause' : 'Start'}
-              </button>
-              
-              <button
-                onClick={handleReset}
-                className="px-6 py-3 rounded-lg font-medium transition-all"
-                style={{
-                  backgroundColor: '#fff',
-                  color: '#666',
-                  fontSize: '15px',
-                  border: '1px solid #f0f0f0',
-                  cursor: 'pointer'
-                }}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#f9fafb'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#fff'}
-              >
-                Reset
-              </button>
+              {/* Exercise Details */}
+              <div className="flex justify-center gap-8 text-sm font-bold mb-10" style={{ color: '#888' }}>
+                {activeExercise.sets > 1 && (
+                  <div className="text-center">
+                    <div style={{ color: '#666', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Sets</div>
+                    <div style={{ color: '#fff', fontSize: '18px' }}>{activeExercise.sets}</div>
+                  </div>
+                )}
+                {activeExercise.reps && (
+                  <div className="text-center">
+                    <div style={{ color: '#666', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Reps</div>
+                    <div style={{ color: '#fff', fontSize: '18px' }}>{activeExercise.reps}</div>
+                  </div>
+                )}
+                {activeExercise.restSec > 0 && (
+                  <div className="text-center">
+                    <div style={{ color: '#666', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>Rest</div>
+                    <div style={{ color: '#fff', fontSize: '18px' }}>{activeExercise.restSec}s</div>
+                  </div>
+                )}
+              </div>
 
-              <button
-                onClick={handleNext}
-                disabled={workoutPlan.length === 0}
-                className="px-6 py-3 rounded-lg font-medium transition-all"
-                style={{
-                  backgroundColor: '#fff',
-                  color: workoutPlan.length === 0 ? '#ccc' : '#666',
-                  fontSize: '15px',
-                  border: '1px solid #f0f0f0',
-                  cursor: workoutPlan.length === 0 ? 'not-allowed' : 'pointer'
-                }}
-                onMouseOver={(e) => {
-                  if (workoutPlan.length > 0) e.target.style.backgroundColor = '#f9fafb';
-                }}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#fff'}
-              >
-                Next
-              </button>
+              {/* Controls */}
+              <div className="flex gap-4 justify-center">
+                <button
+                  onClick={handleStartPause}
+                  disabled={workoutPlan.length === 0}
+                  className="px-10 py-4 rounded-xl font-bold text-base transition-all"
+                  style={{
+                    background: workoutPlan.length === 0 ? 'rgba(255, 255, 255, 0.05)' : 'linear-gradient(135deg, #00ff87 0%, #60efff 100%)',
+                    color: workoutPlan.length === 0 ? '#444' : '#000',
+                    fontSize: '15px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                    border: 'none',
+                    cursor: workoutPlan.length === 0 ? 'not-allowed' : 'pointer',
+                    boxShadow: workoutPlan.length === 0 ? 'none' : '0 8px 32px rgba(0, 255, 135, 0.4)'
+                  }}
+                  onMouseOver={(e) => {
+                    if (workoutPlan.length > 0) {
+                      e.target.style.transform = 'translateY(-2px)';
+                      e.target.style.boxShadow = '0 12px 40px rgba(0, 255, 135, 0.5)';
+                    }
+                  }}
+                  onMouseOut={(e) => {
+                    if (workoutPlan.length > 0) {
+                      e.target.style.transform = 'translateY(0)';
+                      e.target.style.boxShadow = '0 8px 32px rgba(0, 255, 135, 0.4)';
+                    }
+                  }}
+                >
+                  {timerRunning ? 'Pause' : 'Start'}
+                </button>
+                
+                <button
+                  onClick={handleReset}
+                  className="px-8 py-4 rounded-xl font-bold text-base transition-all"
+                  style={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                    color: '#aaa',
+                    fontSize: '15px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    cursor: 'pointer'
+                  }}
+                  onMouseOver={(e) => {
+                    e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.12)';
+                    e.target.style.color = '#fff';
+                  }}
+                  onMouseOut={(e) => {
+                    e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                    e.target.style.color = '#aaa';
+                  }}
+                >
+                  Reset
+                </button>
+
+                <button
+                  onClick={handleNext}
+                  disabled={workoutPlan.length === 0}
+                  className="px-8 py-4 rounded-xl font-bold text-base transition-all"
+                  style={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                    color: workoutPlan.length === 0 ? '#444' : '#aaa',
+                    fontSize: '15px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    cursor: workoutPlan.length === 0 ? 'not-allowed' : 'pointer'
+                  }}
+                  onMouseOver={(e) => {
+                    if (workoutPlan.length > 0) {
+                      e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.12)';
+                      e.target.style.color = '#fff';
+                    }
+                  }}
+                  onMouseOut={(e) => {
+                    if (workoutPlan.length > 0) {
+                      e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                      e.target.style.color = '#aaa';
+                    }
+                  }}
+                >
+                  Next
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

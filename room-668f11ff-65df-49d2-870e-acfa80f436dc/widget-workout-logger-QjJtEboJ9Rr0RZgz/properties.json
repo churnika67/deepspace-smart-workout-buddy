@@ -3,8 +3,8 @@
   "widgetId": "workout-logger_1767183005827",
   "templateHandle": "workout-logger",
   "position": {
-    "x": 1087.5,
-    "y": 1187.5
+    "x": 276.859375,
+    "y": 952.2421875
   },
   "size": {
     "w": 700,
@@ -17,9 +17,13 @@
   "zoomScale": 1,
   "savedJsxContentHash": "initial",
   "meta": {
-    "initializationState": "ready"
+    "initializationState": "ready",
+    "justCreated": false,
+    "createdAt": 1767183247817,
+    "dockOrder": 1,
+    "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "a3",
-  "lastChangedClock": 1676
+  "index": "aAACPVWV",
+  "lastChangedClock": 337
 }

@@ -3,8 +3,8 @@
   "widgetId": "workout-plan_1767183004981",
   "templateHandle": "workout-plan",
   "position": {
-    "x": 1850,
-    "y": 1050
+    "x": 1205.96875,
+    "y": 930.71875
   },
   "size": {
     "w": 700,
@@ -17,9 +17,13 @@
   "zoomScale": 1,
   "savedJsxContentHash": "initial",
   "meta": {
-    "initializationState": "ready"
+    "initializationState": "ready",
+    "justCreated": false,
+    "createdAt": 1767183247817,
+    "dockOrder": 2,
+    "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "a1",
-  "lastChangedClock": 1676
+  "index": "aL6j3vkV",
+  "lastChangedClock": 660
 }

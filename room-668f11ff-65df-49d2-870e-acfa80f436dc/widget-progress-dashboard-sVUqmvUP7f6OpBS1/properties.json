@@ -3,8 +3,8 @@
   "widgetId": "progress-dashboard_1767183006182",
   "templateHandle": "progress-dashboard",
   "position": {
-    "x": 2481.25,
-    "y": 1706.25
+    "x": 2140,
+    "y": 962
   },
   "size": {
     "w": 700,
@@ -17,9 +17,13 @@
   "zoomScale": 1,
   "savedJsxContentHash": "initial",
   "meta": {
-    "initializationState": "ready"
+    "initializationState": "ready",
+    "justCreated": false,
+    "createdAt": 1767183247817,
+    "dockOrder": 5,
+    "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "a4",
-  "lastChangedClock": 1676
+  "index": "aHPfXzDG",
+  "lastChangedClock": 611
 }

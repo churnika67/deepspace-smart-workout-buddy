@@ -21,7 +21,7 @@ function ProgressDashboard() {
   }, []);
 
   useEffect(() => {
-    document.body.style.background = '#ffffff';
+    document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%)';
     document.documentElement.style.minHeight = '100%';
     return () => {
       document.body.style.background = '';
@@ -104,91 +104,133 @@ function ProgressDashboard() {
   }, [sessionLogs]);
 
   if (!tailwindLoaded) {
-    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif' }}>Loading...</div>;
+    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif', color: '#fff' }}>Loading...</div>;
   }
 
   return (
     <div className="p-8" style={{ fontFamily: 'Inter, Helvetica, sans-serif', minHeight: '100vh' }}>
-      <h2 className="text-2xl font-light mb-8" style={{ color: '#000', letterSpacing: '-0.02em' }}>Progress Dashboard</h2>
-      
-      {sessionLogs.length === 0 ? (
-        <div className="text-center py-12" style={{ color: '#999' }}>
-          No workouts logged yet.
-        </div>
-      ) : (
-        <div className="space-y-8">
-          {/* Stats Grid */}
-          <div className="grid grid-cols-3 gap-4">
-            <div className="p-6 rounded-xl text-center" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0' }}>
-              <div className="text-4xl font-light mb-2" style={{ color: '#3b82f6' }}>
-                {stats.totalWorkouts}
-              </div>
-              <div className="text-sm" style={{ color: '#666' }}>Total Workouts</div>
-            </div>
-
-            <div className="p-6 rounded-xl text-center" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0' }}>
-              <div className="text-4xl font-light mb-2" style={{ color: '#3b82f6' }}>
-                {stats.totalMinutesLast7Days}
-              </div>
-              <div className="text-sm" style={{ color: '#666' }}>Minutes (Last 7 Days)</div>
-            </div>
-
-            <div className="p-6 rounded-xl text-center" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0' }}>
-              <div className="text-4xl font-light mb-2" style={{ color: '#3b82f6' }}>
-                {stats.streak}
-              </div>
-              <div className="text-sm" style={{ color: '#666' }}>Day Streak</div>
-            </div>
+      <div 
+        className="p-8 rounded-2xl backdrop-blur-sm"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+          maxHeight: 'calc(100vh - 64px)',
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column'
+        }}
+      >
+        <h2 className="text-2xl font-black mb-8" style={{ color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          Progress Dashboard
+        </h2>
+        
+        {sessionLogs.length === 0 ? (
+          <div className="text-center py-12" style={{ color: '#666' }}>
+            No workouts logged yet — log your first session.
           </div>
-
-          {/* Recent Sessions */}
-          <div>
-            <h3 className="text-sm font-semibold mb-4" style={{ color: '#999', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Recent Sessions
-            </h3>
-            <div className="space-y-2">
-              {stats.recentSessions.map((session, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-lg"
-                  style={{ 
-                    backgroundColor: '#fff',
-                    border: '1px solid #f0f0f0',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.02)'
-                  }}
-                >
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <div className="font-medium mb-1" style={{ color: '#000', fontSize: '15px' }}>
-                        {session.dateFormatted}
-                      </div>
-                      <div className="text-sm" style={{ color: '#666' }}>
-                        {session.goal} · {session.level}
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-medium" style={{ color: '#3b82f6', fontSize: '15px' }}>
-                        {session.completionPercent}%
-                      </div>
-                      <div className="text-xs" style={{ color: '#999' }}>
-                        {session.timeAvailable} min
-                      </div>
-                    </div>
-                  </div>
-                  {session.notes && (
-                    <div className="text-sm mt-2 pt-2" style={{ 
-                      color: '#999',
-                      borderTop: '1px solid #f0f0f0'
-                    }}>
-                      {session.notes}
-                    </div>
-                  )}
+        ) : (
+          <div className="space-y-8 overflow-y-auto pr-2" style={{ flex: 1 }}>
+            {/* Stats Grid */}
+            <div className="grid grid-cols-3 gap-4">
+              <div 
+                className="p-6 rounded-xl text-center backdrop-blur-sm"
+                style={{ 
+                  backgroundColor: 'rgba(0, 255, 135, 0.05)',
+                  border: '1px solid rgba(0, 255, 135, 0.2)',
+                  boxShadow: '0 8px 32px rgba(0, 255, 135, 0.1)'
+                }}
+              >
+                <div className="text-5xl font-black mb-2" style={{ color: '#00ff87', textShadow: '0 0 20px rgba(0, 255, 135, 0.5)' }}>
+                  {stats.totalWorkouts}
                 </div>
-              ))}
+                <div className="text-xs font-bold" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Total Workouts
+                </div>
+              </div>
+
+              <div 
+                className="p-6 rounded-xl text-center backdrop-blur-sm"
+                style={{ 
+                  backgroundColor: 'rgba(96, 239, 255, 0.05)',
+                  border: '1px solid rgba(96, 239, 255, 0.2)',
+                  boxShadow: '0 8px 32px rgba(96, 239, 255, 0.1)'
+                }}
+              >
+                <div className="text-5xl font-black mb-2" style={{ color: '#60efff', textShadow: '0 0 20px rgba(96, 239, 255, 0.5)' }}>
+                  {stats.totalMinutesLast7Days}
+                </div>
+                <div className="text-xs font-bold" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Minutes (7d)
+                </div>
+              </div>
+
+              <div 
+                className="p-6 rounded-xl text-center backdrop-blur-sm"
+                style={{ 
+                  backgroundColor: 'rgba(255, 215, 0, 0.05)',
+                  border: '1px solid rgba(255, 215, 0, 0.2)',
+                  boxShadow: '0 8px 32px rgba(255, 215, 0, 0.1)'
+                }}
+              >
+                <div className="text-5xl font-black mb-2" style={{ color: '#ffd700', textShadow: '0 0 20px rgba(255, 215, 0, 0.5)' }}>
+                  {stats.streak}
+                </div>
+                <div className="text-xs font-bold" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Day Streak
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Sessions */}
+            <div>
+              <h3 className="text-sm font-bold mb-4" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                Recent Sessions
+              </h3>
+              <div className="space-y-3">
+                {stats.recentSessions.map((session, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-xl backdrop-blur-sm"
+                    style={{ 
+                      backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)'
+                    }}
+                  >
+                    <div className="flex justify-between items-start mb-3">
+                      <div>
+                        <div className="font-bold mb-1" style={{ color: '#fff', fontSize: '15px' }}>
+                          {session.dateFormatted}
+                        </div>
+                        <div className="text-sm" style={{ color: '#999' }}>
+                          {session.goal} · {session.level}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-black" style={{ color: '#00ff87', fontSize: '20px' }}>
+                          {session.completionPercent}%
+                        </div>
+                        <div className="text-xs" style={{ color: '#666' }}>
+                          {session.timeAvailable} min
+                        </div>
+                      </div>
+                    </div>
+                    {session.notes && (
+                      <div className="text-sm mt-3 pt-3" style={{ 
+                        color: '#888',
+                        borderTop: '1px solid rgba(255, 255, 255, 0.08)'
+                      }}>
+                        {session.notes}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

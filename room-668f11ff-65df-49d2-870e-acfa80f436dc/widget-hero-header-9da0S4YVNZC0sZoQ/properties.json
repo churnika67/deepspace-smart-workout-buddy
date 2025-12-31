@@ -1,0 +1,25 @@
+{
+  "shapeId": "shape:hero-header-9da0S4YVNZC0sZoQ",
+  "widgetId": "hero-header_1767185608922",
+  "templateHandle": "hero-header",
+  "position": {
+    "x": 1356.82421875,
+    "y": 1581.28125
+  },
+  "size": {
+    "w": 700,
+    "h": 600
+  },
+  "rotation": 0,
+  "opacity": 1,
+  "isLocked": false,
+  "color": "black",
+  "zoomScale": 1,
+  "savedJsxContentHash": "initial",
+  "meta": {
+    "initializationState": "ready"
+  },
+  "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
+  "index": "aM",
+  "lastChangedClock": 1676
+}

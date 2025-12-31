@@ -30,7 +30,7 @@ function WorkoutLogger() {
   }, []);
 
   useEffect(() => {
-    document.body.style.background = '#ffffff';
+    document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%)';
     document.documentElement.style.minHeight = '100%';
     return () => {
       document.body.style.background = '';
@@ -55,7 +55,7 @@ function WorkoutLogger() {
   };
 
   if (!tailwindLoaded) {
-    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif' }}>Loading...</div>;
+    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif', color: '#fff' }}>Loading...</div>;
   }
 
   const today = new Date().toLocaleDateString('en-US', { 
@@ -67,81 +67,137 @@ function WorkoutLogger() {
 
   return (
     <div className="p-8" style={{ fontFamily: 'Inter, Helvetica, sans-serif', minHeight: '100vh' }}>
-      <h2 className="text-2xl font-light mb-8" style={{ color: '#000', letterSpacing: '-0.02em' }}>Workout Logger</h2>
-      
-      <div className="space-y-6 max-w-md">
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>Date</label>
-          <div className="px-4 py-3 rounded-lg" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0', fontSize: '15px', color: '#000' }}>
-            {today}
+      <div 
+        className="p-8 rounded-2xl backdrop-blur-sm"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
+        }}
+      >
+        <h2 className="text-2xl font-black mb-8" style={{ color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          Workout Logger
+        </h2>
+        
+        <div className="space-y-6 max-w-md">
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Date
+            </label>
+            <div 
+              className="px-5 py-4 rounded-xl"
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                fontSize: '15px',
+                color: '#aaa',
+                fontWeight: '500'
+              }}
+            >
+              {today}
+            </div>
           </div>
-        </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>
-            Completion: {completionPercent}%
-          </label>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            step="10"
-            value={completionPercent}
-            onChange={(e) => setCompletionPercent(Number(e.target.value))}
-            className="w-full"
-            style={{ accentColor: '#3b82f6' }}
-          />
-          <div className="flex justify-between text-xs mt-1" style={{ color: '#999' }}>
-            <span>0%</span>
-            <span>50%</span>
-            <span>100%</span>
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Completion: <span style={{ color: '#00ff87' }}>{completionPercent}%</span>
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="10"
+              value={completionPercent}
+              onChange={(e) => setCompletionPercent(Number(e.target.value))}
+              className="w-full"
+              style={{ 
+                accentColor: '#00ff87',
+                height: '8px',
+                borderRadius: '4px'
+              }}
+            />
+            <div className="flex justify-between text-xs mt-2 font-bold" style={{ color: '#555' }}>
+              <span>0%</span>
+              <span>50%</span>
+              <span>100%</span>
+            </div>
           </div>
-        </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>Notes</label>
-          <textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="How did the workout feel? Any achievements?"
-            rows={4}
-            className="w-full px-4 py-3 rounded-lg border resize-none"
-            style={{ 
-              borderColor: '#f0f0f0',
-              backgroundColor: '#fff',
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Notes
+            </label>
+            <textarea
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="How did the workout feel? Any achievements?"
+              rows={4}
+              className="w-full px-5 py-4 rounded-xl resize-none backdrop-blur-sm"
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                fontSize: '15px',
+                fontFamily: 'inherit',
+                outline: 'none'
+              }}
+            />
+          </div>
+
+          <button
+            onClick={handleSaveLog}
+            className="w-full px-6 py-4 rounded-xl font-bold text-base transition-all"
+            style={{
+              background: 'linear-gradient(135deg, #00ff87 0%, #60efff 100%)',
+              color: '#000',
               fontSize: '15px',
-              fontFamily: 'inherit'
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              boxShadow: '0 8px 32px rgba(0, 255, 135, 0.4)',
+              border: 'none',
+              cursor: 'pointer'
             }}
-          />
-        </div>
+            onMouseOver={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.boxShadow = '0 12px 40px rgba(0, 255, 135, 0.5)';
+            }}
+            onMouseOut={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = '0 8px 32px rgba(0, 255, 135, 0.4)';
+            }}
+          >
+            Save Log
+          </button>
 
-        <button
-          onClick={handleSaveLog}
-          className="w-full px-6 py-3 rounded-lg font-medium transition-all"
-          style={{
-            backgroundColor: '#3b82f6',
-            color: '#fff',
-            fontSize: '15px',
-            boxShadow: '0 4px 24px rgba(59, 130, 246, 0.15)',
-            border: 'none',
-            cursor: 'pointer'
-          }}
-          onMouseOver={(e) => e.target.style.backgroundColor = '#2563eb'}
-          onMouseOut={(e) => e.target.style.backgroundColor = '#3b82f6'}
-        >
-          Save Log
-        </button>
-
-        {/* Current Session Info */}
-        <div className="p-4 rounded-lg" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0' }}>
-          <div className="text-xs mb-2" style={{ color: '#999', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Current Session
-          </div>
-          <div className="space-y-1 text-sm" style={{ color: '#666' }}>
-            <div><span style={{ color: '#999' }}>Goal:</span> {goal}</div>
-            <div><span style={{ color: '#999' }}>Level:</span> {level}</div>
-            <div><span style={{ color: '#999' }}>Time:</span> {timeAvailable} min</div>
-            <div><span style={{ color: '#999' }}>Equipment:</span> {equipment}</div>
+          {/* Current Session Info */}
+          <div 
+            className="p-5 rounded-xl"
+            style={{ 
+              backgroundColor: 'rgba(255, 255, 255, 0.03)',
+              border: '1px solid rgba(255, 255, 255, 0.1)'
+            }}
+          >
+            <div className="text-xs font-bold mb-3" style={{ color: '#666', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Current Session
+            </div>
+            <div className="space-y-2 text-sm" style={{ color: '#999', fontWeight: '500' }}>
+              <div className="flex justify-between">
+                <span style={{ color: '#666' }}>Goal:</span>
+                <span style={{ color: '#fff' }}>{goal}</span>
+              </div>
+              <div className="flex justify-between">
+                <span style={{ color: '#666' }}>Level:</span>
+                <span style={{ color: '#fff' }}>{level}</span>
+              </div>
+              <div className="flex justify-between">
+                <span style={{ color: '#666' }}>Time:</span>
+                <span style={{ color: '#fff' }}>{timeAvailable} min</span>
+              </div>
+              <div className="flex justify-between">
+                <span style={{ color: '#666' }}>Equipment:</span>
+                <span style={{ color: '#fff' }}>{equipment}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

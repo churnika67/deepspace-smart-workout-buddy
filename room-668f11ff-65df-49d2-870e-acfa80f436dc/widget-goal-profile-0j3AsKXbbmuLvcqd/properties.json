@@ -3,8 +3,8 @@
   "widgetId": "goal-profile_1767183004480",
   "templateHandle": "goal-profile",
   "position": {
-    "x": 1200,
-    "y": 400
+    "x": 273.6484375,
+    "y": 202.953125
   },
   "size": {
     "w": 700,
@@ -17,9 +17,13 @@
   "zoomScale": 1,
   "savedJsxContentHash": "initial",
   "meta": {
-    "initializationState": "ready"
+    "initializationState": "ready",
+    "justCreated": false,
+    "createdAt": 1767183247817,
+    "dockOrder": 4,
+    "showDefaultHandles": false
   },
   "parentId": "page:Qmpw8sVluKs_-_KdrzgJg",
-  "index": "a0",
-  "lastChangedClock": 1676
+  "index": "aKcQioBV",
+  "lastChangedClock": 614
 }

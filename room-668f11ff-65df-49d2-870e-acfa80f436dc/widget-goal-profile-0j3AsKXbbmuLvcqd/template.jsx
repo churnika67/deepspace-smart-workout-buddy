@@ -29,7 +29,7 @@ function GoalProfile() {
   }, []);
 
   useEffect(() => {
-    document.body.style.background = '#ffffff';
+    document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%)';
     document.documentElement.style.minHeight = '100%';
     return () => {
       document.body.style.background = '';
@@ -99,11 +99,9 @@ function GoalProfile() {
       ]
     };
 
-    // Create key for lookup
     const key = `${goal}_${level}_${equipment}`;
     let plan = plans[key];
 
-    // Fallback to beginner fat loss if no match
     if (!plan) {
       plan = plans['Fat loss_Beginner_None'];
     }
@@ -121,102 +119,141 @@ function GoalProfile() {
   };
 
   if (!tailwindLoaded) {
-    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif' }}>Loading...</div>;
+    return <div style={{ padding: '20px', textAlign: 'center', fontFamily: 'Inter, Helvetica, sans-serif', color: '#fff' }}>Loading...</div>;
   }
 
   return (
     <div className="p-8" style={{ fontFamily: 'Inter, Helvetica, sans-serif', minHeight: '100vh' }}>
-      <h2 className="text-2xl font-light mb-8" style={{ color: '#000', letterSpacing: '-0.02em' }}>Goal & Profile</h2>
-      
-      <div className="space-y-6 max-w-md">
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>Goal</label>
-          <select 
-            value={goal}
-            onChange={(e) => setGoal(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border"
-            style={{ 
-              borderColor: '#f0f0f0', 
-              backgroundColor: '#fff',
-              fontSize: '15px'
+      <div 
+        className="p-8 rounded-2xl backdrop-blur-sm"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.05)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
+        }}
+      >
+        <h2 className="text-2xl font-black mb-8" style={{ color: '#fff', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          Goal & Profile
+        </h2>
+        
+        <div className="space-y-6 max-w-md">
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Goal
+            </label>
+            <select 
+              value={goal}
+              onChange={(e) => setGoal(e.target.value)}
+              className="w-full px-5 py-4 rounded-xl backdrop-blur-sm"
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                fontSize: '15px',
+                fontWeight: '500',
+                outline: 'none'
+              }}
+            >
+              <option style={{ backgroundColor: '#1a1a1a' }}>Fat loss</option>
+              <option style={{ backgroundColor: '#1a1a1a' }}>Muscle gain</option>
+              <option style={{ backgroundColor: '#1a1a1a' }}>Endurance</option>
+              <option style={{ backgroundColor: '#1a1a1a' }}>Mobility</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Fitness Level
+            </label>
+            <select 
+              value={level}
+              onChange={(e) => setLevel(e.target.value)}
+              className="w-full px-5 py-4 rounded-xl backdrop-blur-sm"
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                fontSize: '15px',
+                fontWeight: '500',
+                outline: 'none'
+              }}
+            >
+              <option style={{ backgroundColor: '#1a1a1a' }}>Beginner</option>
+              <option style={{ backgroundColor: '#1a1a1a' }}>Intermediate</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Time Available (minutes)
+            </label>
+            <select 
+              value={timeAvailable}
+              onChange={(e) => setTimeAvailable(Number(e.target.value))}
+              className="w-full px-5 py-4 rounded-xl backdrop-blur-sm"
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                fontSize: '15px',
+                fontWeight: '500',
+                outline: 'none'
+              }}
+            >
+              <option value={15} style={{ backgroundColor: '#1a1a1a' }}>15</option>
+              <option value={30} style={{ backgroundColor: '#1a1a1a' }}>30</option>
+              <option value={45} style={{ backgroundColor: '#1a1a1a' }}>45</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold mb-3" style={{ color: '#888', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              Equipment
+            </label>
+            <select 
+              value={equipment}
+              onChange={(e) => setEquipment(e.target.value)}
+              className="w-full px-5 py-4 rounded-xl backdrop-blur-sm"
+              style={{ 
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: '#fff',
+                fontSize: '15px',
+                fontWeight: '500',
+                outline: 'none'
+              }}
+            >
+              <option style={{ backgroundColor: '#1a1a1a' }}>None</option>
+              <option style={{ backgroundColor: '#1a1a1a' }}>Dumbbells</option>
+              <option style={{ backgroundColor: '#1a1a1a' }}>Gym</option>
+            </select>
+          </div>
+
+          <button
+            onClick={handleUpdateWorkout}
+            className="w-full px-6 py-4 rounded-xl font-bold text-base transition-all"
+            style={{
+              background: 'linear-gradient(135deg, #00ff87 0%, #60efff 100%)',
+              color: '#000',
+              fontSize: '15px',
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              boxShadow: '0 8px 32px rgba(0, 255, 135, 0.4)',
+              border: 'none',
+              cursor: 'pointer'
+            }}
+            onMouseOver={(e) => {
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.boxShadow = '0 12px 40px rgba(0, 255, 135, 0.5)';
+            }}
+            onMouseOut={(e) => {
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = '0 8px 32px rgba(0, 255, 135, 0.4)';
             }}
           >
-            <option>Fat loss</option>
-            <option>Muscle gain</option>
-            <option>Endurance</option>
-            <option>Mobility</option>
-          </select>
+            Update Workout
+          </button>
         </div>
-
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>Fitness Level</label>
-          <select 
-            value={level}
-            onChange={(e) => setLevel(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border"
-            style={{ 
-              borderColor: '#f0f0f0',
-              backgroundColor: '#fff',
-              fontSize: '15px'
-            }}
-          >
-            <option>Beginner</option>
-            <option>Intermediate</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>Time Available (minutes)</label>
-          <select 
-            value={timeAvailable}
-            onChange={(e) => setTimeAvailable(Number(e.target.value))}
-            className="w-full px-4 py-3 rounded-lg border"
-            style={{ 
-              borderColor: '#f0f0f0',
-              backgroundColor: '#fff',
-              fontSize: '15px'
-            }}
-          >
-            <option value={15}>15</option>
-            <option value={30}>30</option>
-            <option value={45}>45</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium mb-2" style={{ color: '#666' }}>Equipment</label>
-          <select 
-            value={equipment}
-            onChange={(e) => setEquipment(e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border"
-            style={{ 
-              borderColor: '#f0f0f0',
-              backgroundColor: '#fff',
-              fontSize: '15px'
-            }}
-          >
-            <option>None</option>
-            <option>Dumbbells</option>
-            <option>Gym</option>
-          </select>
-        </div>
-
-        <button
-          onClick={handleUpdateWorkout}
-          className="w-full px-6 py-3 rounded-lg font-medium transition-all"
-          style={{
-            backgroundColor: '#3b82f6',
-            color: '#fff',
-            fontSize: '15px',
-            boxShadow: '0 4px 24px rgba(59, 130, 246, 0.15)',
-            border: 'none',
-            cursor: 'pointer'
-          }}
-          onMouseOver={(e) => e.target.style.backgroundColor = '#2563eb'}
-          onMouseOut={(e) => e.target.style.backgroundColor = '#3b82f6'}
-        >
-          Update Workout
-        </button>
       </div>
     </div>
   );
